@@ -87,3 +87,45 @@ $ scrapy crawl douban # 扒取豆瓣
 $ scrapy crawl lianjia # 扒取链家
 $ scrapy crawl 58 # 扒取 58 同城
 ```
+
+### 查看结果
+
+#### 看图选房
+
+爬虫运行扒取到数据后会有 `house_renting/data` 目录被创建, 其中的 `images` 文件夹下载了租房信息中的图片, 用户可以使用图片浏览器查看该文件夹中的图片, 看到合适的房子图片后, 使用图片文件名到 Kibana 中搜索, 找到相应的租房信息详情; 
+ 
+> 由于 Docker Toolbox 的问题, 在 Windows 上使用 Docker Toolbox 时可能无法挂载除了 `C:\Users\` 目录之外的目录, 此问题作者尝试过多种解决方式, 暂时无解; 欢迎大佬解决并提 PR;
+
+#### 搜索关键字
+
+打开浏览器, 定位到 http://127.0.0.1:5601 (请根据 Docker 的 IP 相应更改 Kibana 对应的 URL 地址).
+
+##### 设置索引模式
+
+![设置索引模式](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/setting-index-pattern.png)
+
+在图中的 Index pattern 输入框中输入 `house_renting`, 然后按下 `TAB` 键, `Create` 按钮会变为可用状态, 此时点击 `Create` 按钮; 如果此时 `Create` 按钮还不能用, 是因为爬虫还没有扒取到数据入 Elasticsearch, 需要多等一会儿, 如果长时间这样, 需要检查爬虫服务是否启动成功;
+
+##### 切换到 Discover 页面
+
+![切换到 Discover 页面](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/discover.png)
+
+##### 添加字段
+
+![添加字段](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/adding-fields.png)
+
+##### 按时间排序
+
+![按时间排序](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/sorting-by-fields.png)
+
+##### 搜索一个关键字
+
+![搜索一个关键字](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/searching-by-field.png)   
+
+##### 搜索多个个关键字
+
+![搜索多个关键字](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/searching-by-fields.png)
+
+##### 展开详细信息
+
+![展开详细信息](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/expanding-doc.png)
