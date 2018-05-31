@@ -100,6 +100,8 @@ $ scrapy crawl 58 # 扒取 58 同城
 
 打开浏览器, 定位到 http://127.0.0.1:5601 (请根据 Docker 的 IP 相应更改 Kibana 对应的 URL 地址).
 
+> **截图是更新 Kibana 版本前的, 只是界面主题不一样, 操作一样, 不要慌~~**
+
 ##### 设置索引模式
 
 ![设置索引模式](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/setting-index-pattern.png)
