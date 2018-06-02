@@ -4,6 +4,8 @@
 - [如何给爬虫设置使用代理](#如何给爬虫设置使用代理)
 - [不想下载图片文件怎么办](#不想下载图片文件怎么办)
 - [如果我只想扒取你提供的多个网站中的一个或几个, 而不是所有网站都扒](#如果我只想扒取你提供的多个网站中的一个或几个-而不是所有网站都扒)
+- [重启如何覆盖旧数据](#重启如何覆盖旧数据)
+- [启动 Docker 提示 `TLS handshake timeout`](#启动-docker-提示-tls-handshake-timeout)
 
 ## 爬虫扒取的速度很慢
 
@@ -69,6 +71,24 @@ $ docker-compose up -d kibana douban
 
 当指定服务名的时候, docker-compose 只会启动指定的服务, 其中 Kibana 是用于图形化分析的工具, Elasticsearch 和 Redis 作为 douban 的依赖, 可以不必显式指明;
 
-## 第一次启动扒取到数据后, 发现数据不对, 修改了配置之后重启没有更新已经扒取的数据
+## 重启如何覆盖旧数据
 
 为了避免爬虫在意外退出后重启重复扒取已经扒过的数据, 本项目使用了 Redis 缓存已经扒取的信息 URL, 如果不需要此功能, 可以直接把 `data` 目录下的 `redis` 文件夹删除, 如果一直都不需要这个功能, 可以把 `settings.py` 文件中的 `REDIS_HOST` 设置为 `None`, 此设置记得重新  `build` docker 的镜像;
+
+## 启动 Docker 提示 `TLS handshake timeout`
+
+由于 elasticsearch 官方镜像在墙外, 如果没有科学上网工具, 可以把 `docker-compose.yml` 中的
+
+`image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.2.4`
+
+和
+
+`image: docker.elastic.co/kibana/kibana-oss:6.2.4`
+
+换成
+
+`image: elasticsearch`
+
+和
+
+`image: kibana`
