@@ -15,7 +15,7 @@ $ cd house-renting
 
 ```python
 # ...
-# 只需要在这个列表中添加以下 available_cities 中的城市, 如果只需要扒取一个城市也需要使用一个括号包围, 如 (u'广州')
+# 只需要在这个列表中添加以下 available_cities 中的城市, 如果只需要扒取一个城市也需要使用一个括号包围, 如 (u'广州',)
 cities = (u'广州', u'北京')
 # ...
 ```
@@ -26,7 +26,7 @@ cities = (u'广州', u'北京')
 
 ```python
 # ...
-# 只需要在这个列表中添加以下 available_cities 中的城市, 如果只需要扒取一个城市也需要使用一个括号包围, 如 (u'广州')
+# 只需要在这个列表中添加以下 available_cities 中的城市, 如果只需要扒取一个城市也需要使用一个括号包围, 如 (u'广州',)
 cities = (u'广州', u'北京')
 # ...
 ```
@@ -131,3 +131,7 @@ $ scrapy crawl 58 # 扒取 58 同城
 ##### 展开详细信息
 
 ![展开详细信息](https://github.com/kezhenxu94/house-renting/raw/master/screenshot/expanding-doc.png)
+
+### 关闭/重启服务
+
+如果要关闭服务, 请在 `docker-compose.yml` 同级目录执行 `docker-compose down`; 如果要重启服务, 请先执行 `docker-compose down` 再启动服务, 启动服务命令见前面;
